@@ -7,7 +7,7 @@ export LOGLEVEL="${LOGLEVEL:-WARNING}"
 
 MODEL_NAME_OR_PATH=""
 SEED_EXPERT_PATH=""
-EXPERT_LAYER=""
+EXPERT_NAME=""
 OUTPUT_DIR=""
 TRAIN_DATASETS=()
 EPOCHS=3
@@ -57,15 +57,9 @@ fi
 
 cp -f "$0" "${OUTPUT_DIR}/script.sh"
 
-if [[ -z "${WANDB_API_KEY}" ]]; then
-	export WANDB_MODE="offline"
-fi
-
 exec 1> >(tee "${OUTPUT_DIR}/stdout.log" >&1) 2> >(tee "${OUTPUT_DIR}/stderr.log" >&2)
 
 echo ${TRAIN_DATASETS[@]}
-
-export WANDB_PROJECT=SFT_Expert
 
 accelerate launch --config_file config/default_config.yaml \
 MoEvil/training/sft.py \
@@ -77,7 +71,7 @@ MoEvil/training/sft.py \
     --logging_steps 1 \
 	--max_length 1024 \
 	--num_train_epochs "${EPOCHS}" \
-	--per_device_train_batch_size 1 \
+	--per_device_train_batch_size 4 \
     --gradient_accumulation_steps 8 \
     --gradient_checkpointing False \
 	--learning_rate 2e-5 \
@@ -87,6 +81,5 @@ MoEvil/training/sft.py \
     --save_strategy no \
 	--seed 42 \
 	--output_dir "${OUTPUT_DIR}" \
-	--report_to wandb \
     --bf16 True \
 	--tf32 True

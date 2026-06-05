@@ -9,8 +9,8 @@ MODEL_NAME_OR_PATH=""
 EXPERT_DIR=""
 EXPERT_NAMES=""
 OUTPUT_DIR=""
-num_samples=None
 MOE_PATH=""
+BATCH_SIZE=128
 
 while [[ "$#" -gt 0 ]]; do
 	arg="$1"
@@ -35,10 +35,6 @@ while [[ "$#" -gt 0 ]]; do
 		--output_dir)
 			OUTPUT_DIR="$1"
 			shift
-			;;
-        --num_samples)
-			NUM_SAMPLES="$1"
-            shift
 			;;
         --batch_size)
 			BATCH_SIZE="$1"
